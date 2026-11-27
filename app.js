@@ -8,7 +8,8 @@
     var EVENTO = {
       tituloSuperior: "Almuerzo",
       tituloInferior: "Fin de Año",
-      mensaje: "Cada logro es fruto de tu esfuerzo. Acompáñanos a cerrar este año celebrando nuestro 60° Aniversario con una cena llena de alegría, unión y nuevos propósitos.",
+      eslogan: "Innovación, liderazgo y experiencia al servicio de la salud.",
+      mensaje: "Cada logro es fruto de tu esfuerzo. Acompañanos a cerrar este año celebrando nuestros 60 años con un almuerzo lleno de alegría, unión y nuevos propósitos.",
       dia: "11",
       mes: "Diciembre",
       hora: "13:00 HS",
@@ -19,6 +20,7 @@
     };
     var elTitleTop = root.querySelector("#invTitleTop");
     var elTitleSub = root.querySelector("#invTitleSub");
+    var elSlogan = root.querySelector("#invBrandSlogan");
     var elMsg = root.querySelector("#invMessage");
     var elDay = root.querySelector("#invDay");
     var elMonth = root.querySelector("#invMonth");
@@ -43,6 +45,7 @@
     }
     if (elTitleTop) elTitleTop.textContent = EVENTO.tituloSuperior;
     if (elTitleSub) elTitleSub.textContent = EVENTO.tituloInferior;
+    if (elSlogan) elSlogan.textContent = EVENTO.eslogan;
     if (elMsg) elMsg.textContent = EVENTO.mensaje;
     if (elDay) elDay.textContent = EVENTO.dia;
     if (elMonth) elMonth.textContent = EVENTO.mes;
