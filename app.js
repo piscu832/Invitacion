@@ -14,7 +14,7 @@
       mes: "Diciembre",
       hora: "13:00 HS",
       ubicacionTexto: "VER UBICACIÓN",
-      mapsUrl: "https://www.google.com/maps/place/villalba+hnos/data=!4m2!3m1!1s0x95bcb828a77939a5:0xe2345e6a98b4f2e?sa=X&ved=1t:242&ictx=111",
+      mapsUrl: "https://maps.app.goo.gl/5M8E9cb3825Uy662A",
       rsvpTexto: "CONFIRMAR ASISTENCIA",
       googleFormsUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeYv729xa543wViMZobWx5SE7xLErBrVI50qR1gq9vTf4GXbQ/viewform?usp=publish-editor"
     };
