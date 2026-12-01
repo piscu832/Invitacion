@@ -10,7 +10,7 @@
       tituloInferior: "Fin de Año",
       eslogan: "Innovación, liderazgo y experiencia al servicio de la salud.",
       mensaje: "Cada logro es fruto de tu esfuerzo. Acompañanos a cerrar este año celebrando nuestros 60 años con un almuerzo lleno de alegría, unión y nuevos propósitos.",
-      dia: "11",
+      dia: "16",
       mes: "Diciembre",
       hora: "13:00 HS",
       ubicacionTexto: "VER UBICACIÓN",
