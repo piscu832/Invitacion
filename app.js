@@ -2,81 +2,30 @@
   function initVillalbaInvitacion() {
     var root = document.getElementById("wp-villalba-invitacion");
     if (!root) return;
-    /* ========================================================================
-       DATOS EDITABLES DEL EVENTO (Completar aquí cuando estén confirmados)
-       ======================================================================== */
-    var EVENTO = {
-      tituloSuperior: "Almuerzo",
-      tituloInferior: "Fin de Año",
-      eslogan: "Innovación, liderazgo y experiencia al servicio de la salud.",
-      mensaje: "Cada logro es fruto de tu esfuerzo. Acompañanos a cerrar este año celebrando nuestros 60 años con un almuerzo lleno de alegría, unión y nuevos propósitos.",
-      dia: "16",
-      mes: "Diciembre",
-      hora: "13:00 HS",
-      ubicacionTexto: "VER UBICACIÓN",
+    var CONFIG = {
       mapsUrl: "https://maps.app.goo.gl/5M8E9cb3825Uy662A",
-      rsvpTexto: "CONFIRMAR ASISTENCIA",
-      googleFormsUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeYv729xa543wViMZobWx5SE7xLErBrVI50qR1gq9vTf4GXbQ/viewform?usp=publish-editor"
+      googleFormsUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeYv729xa543wViMZobWx5SE7xLErBrVI50qR1gq9vTf4GXbQ/viewform?usp=publish-editor",
+      rsvpTexto: "Confirmá tu asistencia hasta el 07/12/2026"
     };
-    var elTitleTop = root.querySelector("#invTitleTop");
-    var elTitleSub = root.querySelector("#invTitleSub");
-    var elSlogan = root.querySelector("#invBrandSlogan");
-    var elMsg = root.querySelector("#invMessage");
-    var elDay = root.querySelector("#invDay");
-    var elMonth = root.querySelector("#invMonth");
-    var elTime = root.querySelector("#invTime");
     var elLocLink = root.querySelector("#invLocLink");
-    var elLocText = root.querySelector("#invLocText");
     var elRsvpBtn = root.querySelector("#invRsvpBtn");
-    var elHint = root.querySelector("#invStatusHint");
-    function normalizeHttps(url) {
-      if (typeof url !== "string") return "";
-      var u = url.trim();
-      if (!u) return "";
-      if (/^(google\.com\/maps|www\.google\.com\/maps|docs\.google\.com\/forms|forms\.gle\/)/i.test(u)) {
-        u = "https://" + u;
-      }
-      return u;
-    }
+    var elRsvpLabel = root.querySelector("#invRsvpLabel");
     function isSafeLink(url) {
-      var u = normalizeHttps(url);
-      if (!u) return false;
-      return /^https:\/\/(wa\.me\/|api\.whatsapp\.com\/|maps\.google\.com\/|www\.google\.com\/maps|goo\.gl\/maps|maps\.app\.goo\.gl\/|docs\.google\.com\/forms\/|forms\.gle\/)/i.test(u);
+      if (typeof url !== "string") return false;
+      return /^https:\/\/(maps\.app\.goo\.gl\/|maps\.google\.com\/|www\.google\.com\/maps|goo\.gl\/maps|docs\.google\.com\/forms\/|forms\.gle\/)/i.test(url.trim());
     }
-    if (elTitleTop) elTitleTop.textContent = EVENTO.tituloSuperior;
-    if (elTitleSub) elTitleSub.textContent = EVENTO.tituloInferior;
-    if (elSlogan) elSlogan.textContent = EVENTO.eslogan;
-    if (elMsg) elMsg.textContent = EVENTO.mensaje;
-    if (elDay) elDay.textContent = EVENTO.dia;
-    if (elMonth) elMonth.textContent = EVENTO.mes;
-    if (elTime) elTime.textContent = EVENTO.hora;
-    if (elLocText) elLocText.textContent = EVENTO.ubicacionTexto;
-    if (elRsvpBtn) elRsvpBtn.textContent = EVENTO.rsvpTexto;
-    if (elLocLink) {
-      var safeMapsUrl = normalizeHttps(EVENTO.mapsUrl);
-      if (isSafeLink(safeMapsUrl)) {
-        elLocLink.setAttribute("href", safeMapsUrl);
-        elLocLink.setAttribute("target", "_blank");
-        elLocLink.setAttribute("rel", "noopener noreferrer");
-      } else {
-        elLocLink.addEventListener("click", function (e) {
-          e.preventDefault();
-          if (elHint) elHint.textContent = "Ubicación pendiente de confirmación.";
-        });
-      }
+    if (elRsvpLabel) {
+      elRsvpLabel.textContent = CONFIG.rsvpTexto;
     }
-    if (elRsvpBtn) {
-      var safeFormsUrl = normalizeHttps(EVENTO.googleFormsUrl);
-      if (isSafeLink(safeFormsUrl)) {
-        elRsvpBtn.setAttribute("href", safeFormsUrl);
-        elRsvpBtn.setAttribute("target", "_blank");
-        elRsvpBtn.setAttribute("rel", "noopener noreferrer");
-      } else {
-        elRsvpBtn.addEventListener("click", function (e) {
-          e.preventDefault();
-          if (elHint) elHint.textContent = "Formulario de Google Forms pendiente de vinculación.";
-        });
-      }
+    if (elLocLink && isSafeLink(CONFIG.mapsUrl)) {
+      elLocLink.setAttribute("href", CONFIG.mapsUrl);
+      elLocLink.setAttribute("target", "_blank");
+      elLocLink.setAttribute("rel", "noopener noreferrer");
+    }
+    if (elRsvpBtn && isSafeLink(CONFIG.googleFormsUrl)) {
+      elRsvpBtn.setAttribute("href", CONFIG.googleFormsUrl);
+      elRsvpBtn.setAttribute("target", "_blank");
+      elRsvpBtn.setAttribute("rel", "noopener noreferrer");
     }
   }
   if (document.readyState === "loading") {
